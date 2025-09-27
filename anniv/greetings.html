@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 7th Anniversary, Jo!</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffafcc, #a2d2ff);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            max-width: 600px;
+            animation: fadeIn 2s ease-in;
+        }
+        h1 {
+            color: #e91e63;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        p {
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .icon-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .icon {
+            font-size: 2em;
+            color: #e91e63;
+            cursor: pointer;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .icon:hover {
+            transform: scale(1.2);
+            color: #ff4081;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+        }
+        .modal img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        .modal p {
+            font-size: 1em;
+            color: #555;
+        }
+        .audio-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        .audio-control button {
+            background: #e91e63;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            transition: background 0.3s ease;
+        }
+        .audio-control button:hover {
+            background: #ff4081;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0); }
+        }
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            transform: rotate(45deg);
+            animation: float 4s infinite ease-in-out;
+            opacity: 0.8;
+        }
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff69b4;
+            border-radius: 50%;
+        }
+        .heart:before { top: -10px; left: 0; }
+        .heart:after { top: 0; left: -10px; }
+    </style>
+</head>
+<body>
+    <audio id="background-music" autoplay loop>
+        <source src="assets/adore_you.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+    <div class="audio-control">
+        <button id="mute-button">🔊</button>
+    </div>
+    <div class="container">
+        <h1>Happy 7th Anniversary, Jo! 💕</h1>
+        <p>
+            Seven years have passed, but I'm still falling in love with you every day. Alam ko, may mga oras na di ko 100 percent naipapakita at naipaparamdam sayo ang pagmamahal ko, pero tandaan mo lagi na my feelings for you will never change, even in the harshest times and obstacles we've been through. Thank you for staying kahit alam kong nahihirapan ka na. Salamat sa palaging pagtitiis, pagtitiwala, at pagmamahal sakin. I know I'm not the boyfriend you deserve, but know that I love you in my own way. Can't imagine life without you, mahal. Salamat sa mga sacrifices and to all the things you do to make my life bearable. Mahal na mahal na mahal kita at ikaw lang ang paulit-ulit kong hahanapin sa bawat pagmulat ng mata ko sa umaga. Alam ko mahirap, and you feel that you're losing me sometimes. I'll do everything to make you happy, I'll change to be better, and do as much as I can to not make you cry, mahal. Happy anniversary, baby. I wish nothing but happiness and sweetness for us in the coming days and years.
+        </p>
+        <div class="icon-container">
+            <i class="icon" data-modal="modal1">❤️</i>
+            <i class="icon" data-modal="modal2">🎂</i>
+            <i class="icon" data-modal="modal3">🌊</i>
+        </div>
+    </div>
+
+    <div id="modal1" class="modal">
+        <div class="modal-content">
+            <img src="assets/photo3.jpg" alt="Birthday Celebration">
+            <p>Your smile lights up my world</p>
+        </div>
+    </div>
+    <div id="modal2" class="modal">
+        <div class="modal-content">
+            <img src="assets/photo1.jpg" alt="Selfie Moment">
+            <p>Every moment with you is a treasure</p>
+        </div>
+    </div>
+    <div id="modal3" class="modal">
+        <div class="modal-content">
+            <img src="assets/photo2.jpg" alt="Pool Time">
+            <p>You make every adventure unforgettable</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 500);
+
+        // Modal functionality
+        const icons = document.querySelectorAll('.icon');
+        const modals = document.querySelectorAll('.modal');
+
+        icons.forEach(icon => {
+            icon.addEventListener('click', () => {
+                const modalId = icon.getAttribute('data-modal');
+                const modal = document.getElementById(modalId);
+                modal.style.display = 'flex';
+            });
+        });
+
+        modals.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+
+        // Audio control
+        const audio = document.getElementById('background-music');
+        const muteButton = document.getElementById('mute-button');
+        muteButton.addEventListener('click', () => {
+            if (audio.muted) {
+                audio.muted = false;
+                muteButton.textContent = '🔊';
+            } else {
+                audio.muted = true;
+                muteButton.textContent = '🔇';
+            }
+        });
+    </script>
+</body>
+</html>
